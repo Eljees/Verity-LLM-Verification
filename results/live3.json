@@ -1,0 +1,29 @@
+{
+  "review_required": true,
+  "rows": [
+    {
+      "claim": "Apollo 11 landed on the Moon in 1969.",
+      "verdict": "Supported",
+      "evidence": [
+        {
+          "text": "The Apollo 11 mission landed on the Moon in 1969.",
+          "label": "Supported",
+          "score": 0.9949741363525391,
+          "exact": false
+        },
+        {
+          "text": "Neil Armstrong was the first person to walk on the Moon.",
+          "label": "Unknown",
+          "score": 0.026782255619764328,
+          "exact": false
+        }
+      ],
+      "review": "Approve"
+    }
+  ],
+  "engine": "DeBERTa NLI",
+  "generator": "qwen2.5:3b",
+  "answer": "Apollo 11 landed on the Moon in 1969.",
+  "short_answer": "1969",
+  "reviewed_answer": "Apollo 11 landed on the Moon in 1969."
+}

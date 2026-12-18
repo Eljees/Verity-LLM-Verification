@@ -1,0 +1,56 @@
+{
+  "dataset": "stanfordnlp/snli test",
+  "n": 9824,
+  "columns": [
+    "Supported",
+    "Unknown",
+    "Contradicted",
+    "Conflict",
+    "Error"
+  ],
+  "rows": [
+    "Supported",
+    "Unknown",
+    "Contradicted"
+  ],
+  "matrix": [
+    [
+      2777,
+      563,
+      28,
+      0,
+      0
+    ],
+    [
+      93,
+      3011,
+      115,
+      0,
+      0
+    ],
+    [
+      17,
+      218,
+      3002,
+      0,
+      0
+    ]
+  ],
+  "accuracy": 0.8947475570032574,
+  "Supported": {
+    "precision": 0.9618981641842743,
+    "recall": 0.8245249406175772,
+    "f1": 0.88792965627498
+  },
+  "Unknown": {
+    "precision": 0.7940400843881856,
+    "recall": 0.9353836595215905,
+    "f1": 0.8589359577806304
+  },
+  "Contradicted": {
+    "precision": 0.9545310015898251,
+    "recall": 0.9274019153537226,
+    "f1": 0.9407709182074585
+  },
+  "macro_f1": 0.8958788440876896
+}

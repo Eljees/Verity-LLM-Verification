@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verity · Evidence review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5vw 55px;max-width:1320px;background:#f6f6f1;color:#172e28;font:16px/1.55 system-ui}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:21px 0;border-bottom:1px solid #d6dad2;font-size:23px;letter-spacing:-1px}
+small,label,summary{font:600 12px monospace;letter-spacing:1px;text-transform:uppercase;color:#526960}
+h1{font:normal clamp(38px,5vw,68px)/1.1 Georgia;letter-spacing:-2px;margin:40px 0 10px}p{margin:0 0 26px;color:#53665f}
+main{display:grid;grid-template-columns:4fr 5fr;gap:20px;align-items:start}
+section{border:1px solid #dde1d9;border-radius:18px;padding:25px;background:white;min-width:0}
+textarea,button,select{font:inherit;border:1px solid #cdd6ce;border-radius:9px;color:inherit;background:white;padding:9px 13px}
+textarea{resize:vertical;width:100%;margin:10px 0 19px;display:block;font-size:15px}
+button,select,summary{cursor:pointer;font-size:13px}button:hover,select:hover{background:#eef5eb}
+#run{width:100%;background:#144d3f;color:white;font-weight:bold;padding:14px;font-size:15px}#run:disabled{opacity:.6}
+#report{overflow-wrap:anywhere}h2{font:normal 29px Georgia;margin:0}
+article{border-top:1px solid #e2e6df;padding:18px 0}article div{margin:7px 0;font-weight:550}
+span{font:bold 12px system-ui;background:#edf0f2;color:#566370;padding:4px 9px;border-radius:6px}
+.Supported{background:#d8f5e2;color:#146649}.Contradicted{background:#ffe5dd;color:#a83522}.Conflict{background:#fff0c9;color:#7b4900}
+blockquote{margin:10px 0;padding:0 12px;border-left:2px solid #bccec3;color:#52625c;font-size:14px}
+aside{background:#eff6eb;border-radius:10px;padding:17px;margin:18px 0;white-space:pre-line}
+footer{margin-top:18px;font-size:13px;color:#566960}#logo{background:#174c40;color:#ccff98;font-size:19px;margin-right:8px}
+@media(max-width:760px){main{display:block}section{padding:17px;margin-bottom:15px}header small{font-size:10px}}
+</style>
+<header><b><span id="logo">✓</span>Verity</b><small>Local evidence review</small></header>
+<h1>Check the answer, claim by claim.</h1>
+<p>Compare an English answer with your reference. Inspect the evidence before you trust a claim.</p>
+<main><section>
+<div class="row"><label for="source">Reference</label><button id="demo">Apollo example ↺</button></div>
+<textarea id="source" rows="6" maxlength="16000">The Apollo 11 mission landed on the Moon in 1969. Neil Armstrong was the first person to walk on the Moon.</textarea>
+<div class="row"><label for="draft" id="caption">Draft answer</label><select id="mode" aria-label="Input mode"><option>Paste answer</option><option>Ask Ollama</option></select></div>
+<textarea id="draft" rows="6" maxlength="4000">Apollo 11 landed on the Moon in 1969.
+Apollo 11 landed on the Moon in 1982.
+Neil Armstrong was born in Ohio.</textarea>
+<button id="run">Verify claims →</button>
+<footer id="tip">Use one claim per line, up to 16 claims.</footer></section>
+<section aria-live="polite"><div class="row"><h2>Claim review</h2><button hidden id="save">Export JSON ↓</button></div><div id="report"></div></section></main>
+<footer>Review before use. A supported sentence may still answer the wrong question. Sources can be wrong and the model can miss context.</footer>
+<script>
+const $=id=>document.getElementById(id), report=$('report'), run=$('run'),save=$('save'),mode=$('mode'),draft=$('draft'),source=$('source')
+let result,version=0
+function clearReport(){version++;report.textContent='Run verification to review this input.';save.hidden=true}
+source.oninput=draft.oninput=clearReport
+mode.onchange=()=>{
+ clearReport();draft.value='';const ask=mode.selectedIndex
+ $('caption').textContent=ask?'Question':'Draft answer'
+ $('tip').textContent=ask?'Ask one factual question. Use up to 3,500 UTF-8 bytes for the question and source together.':'Use one claim per line, up to 16 claims.'
+ run.textContent=ask?'Generate & verify →':'Verify claims →'
+}
+function add(root,tag,text,cls=''){let el=document.createElement(tag);el.textContent=text;el.className=cls;root.append(el);return el}
+run.onclick=async()=>{
+ const current=++version
+ run.disabled=true;save.hidden=true;report.textContent='Checking evidence…'
+ try{
+ const response=await fetch('/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:source.value,draft:draft.value,ask:!!mode.selectedIndex})})
+ const data=await response.json()
+ if(current!==version)return
+ if(data.error)throw Error(data.error)
+ result=data;result.reviewed_answer="";report.replaceChildren();save.hidden=false
+ add(report,'footer',data.rows.filter(r=>r.verdict==='Supported').length+' of '+data.rows.length+' supported · '+data.engine+' · '+data.generator)
+ if(data.generator==='Manual')add(report,'aside','Model suggestions · Human review required\n'+(data.answer||'No supported claims.'))
+ else add(report,'aside',data.short_answer?'Candidate answer · Review required\n'+data.short_answer+'\n'+data.answer:'Answer withheld. No answer span passed the evidence checks.')
+ const reviewed=add(report,'p','No claims approved by a reviewer.')
+ for(const r of data.rows){
+ r.review='Pending'
+ let card=add(report,'article','');add(card,'span',r.verdict,r.verdict);add(card,'div',r.claim)
+ if(!r.evidence.length){add(card,'footer','No matching passage found.');continue}
+ let details=add(card,'details','');add(details,'summary','Evidence ('+r.evidence.length+')')
+ for(const e of r.evidence)add(details,'blockquote',(e.exact?'Exact match':e.label)+' · '+e.text)
+ const menu=add(details,'select','')
+ menu.setAttribute('aria-label','Review '+r.claim)
+ const approve=r.verdict==='Supported' && data.answer
+ for(const choice of (approve?['Pending','Approve','Reject']:['Pending','Reject','Needs evidence']))add(menu,'option',choice)
+ menu.onchange=()=>{
+    r.review=menu.value
+    result.reviewed_answer=data.rows.filter(x=>x.review==='Approve').map(x=>x.claim).join(' ')
+    reviewed.textContent=result.reviewed_answer?'Reviewer approved · '+result.reviewed_answer:'No claims approved by a reviewer.'
+ }
+ }
+ }catch(e){if(current===version)report.textContent=e.message}finally{run.disabled=false}
+}
+save.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));a.download='verity.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('demo').onclick=()=>{mode.selectedIndex=0;mode.onchange();source.value=source.defaultValue;draft.value=draft.defaultValue;run.click()}
+run.click()
+</script></html>

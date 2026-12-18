@@ -1,0 +1,23 @@
+{
+  "review_required": true,
+  "rows": [
+    {
+      "claim": "The Apollo 11 mission landed on the Moon in 1969.",
+      "verdict": "Supported",
+      "evidence": [
+        {
+          "text": "The Apollo 11 mission landed on the Moon in 1969.",
+          "label": "Supported",
+          "score": null,
+          "exact": true
+        }
+      ],
+      "review": "Approve"
+    }
+  ],
+  "engine": "DeBERTa NLI",
+  "generator": "qwen2.5:0.5b",
+  "answer": "The Apollo 11 mission landed on the Moon in 1969.",
+  "short_answer": "1969",
+  "reviewed_answer": "The Apollo 11 mission landed on the Moon in 1969."
+}

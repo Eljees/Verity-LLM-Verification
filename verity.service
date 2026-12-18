@@ -1,0 +1,26 @@
+[Unit]
+Description=Verity local evidence review
+After=network.target ollama.service
+
+[Service]
+WorkingDirectory=/opt/verity
+ExecStart=/opt/verity/.venv/bin/python /opt/verity/server.py
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=OLLAMA_MODEL=qwen2.5:0.5b
+DynamicUser=true
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=2G
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

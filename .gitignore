@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env*
+.ruff_cache/
+model/
+*.onnx
+*.gguf
+*.parquet
+*.tar.gz
+/dev-v1.1.json
+/metrics.json
+/scifact.json
+/predictions.csv
+/qa_results.json

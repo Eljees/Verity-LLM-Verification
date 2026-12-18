@@ -1,0 +1,242 @@
+[
+  {
+    "id": "573786b51c4567190057448d",
+    "prediction": "",
+    "status": "withheld",
+    "seconds": 3.097,
+    "em": 0,
+    "f1": 0
+  },
+  {
+    "id": "56e1ddfce3433e14004231d8",
+    "prediction": "a US$1,000,000 prize",
+    "status": "accepted",
+    "seconds": 2.498,
+    "em": 0,
+    "f1": 0.6666666666666666
+  },
+  {
+    "id": "56bf48cc3aeaaa14008c95af",
+    "prediction": "",
+    "status": "withheld",
+    "seconds": 2.489,
+    "em": 0,
+    "f1": 0
+  },
+  {
+    "id": "5725c337271a42140099d164",
+    "prediction": "",
+    "status": "withheld",
+    "seconds": 3.098,
+    "em": 0,
+    "f1": 0
+  },
+  {
+    "id": "5725e44238643c19005ace36",
+    "prediction": "",
+    "status": "withheld",
+    "seconds": 1.933,
+    "em": 0,
+    "f1": 0
+  },
+  {
+    "id": "571ccfbadd7acb1400e4c164",
+    "prediction": "electrolysis of water",
+    "status": "accepted",
+    "seconds": 2.186,
+    "em": 0,
+    "f1": 0.5
+  },
+  {
+    "id": "56f827caa6d7ea1400e1743a",
+    "prediction": "25 May 1521",
+    "status": "accepted",
+    "seconds": 1.552,
+    "em": 1,
+    "f1": 1.0
+  },
+  {
+    "id": "56e127bccd28a01900c6765f",
+    "prediction": "more than 70",
+    "status": "accepted",
+    "seconds": 1.17,
+    "em": 1,
+    "f1": 1.0
+  },
+  {
+    "id": "572976183f37b31900478431",
+    "prediction": "",
+    "status": "withheld",
+    "seconds": 1.98,
+    "em": 0,
+    "f1": 0
+  },
+  {
+    "id": "56e0f32d231d4119001ac4cb",
+    "prediction": "X-ray",
+    "status": "accepted",
+    "seconds": 2.476,
+    "em": 1,
+    "f1": 1.0
+  },
+  {
+    "id": "5730005db2c2fd1400568707",
+    "prediction": "in a modern context",
+    "status": "accepted",
+    "seconds": 1.956,
+    "em": 1,
+    "f1": 1.0
+  },
+  {
+    "id": "57273a465951b619008f86ff",
+    "prediction": "construction",
+    "status": "accepted",
+    "seconds": 1.544,
+    "em": 1,
+    "f1": 1.0
+  },
+  {
+    "id": "56d71d150d65d2140019836f",
+    "prediction": "25",
+    "status": "accepted",
+    "seconds": 3.534,
+    "em": 1,
+    "f1": 1.0
+  },
+  {
+    "id": "56bebde53aeaaa14008c9338",
+    "prediction": "",
+    "status": "withheld",
+    "seconds": 1.697,
+    "em": 0,
+    "f1": 0
+  },
+  {
+    "id": "56e10b6ee3433e1400422b25",
+    "prediction": "",
+    "status": "withheld",
+    "seconds": 2.651,
+    "em": 0,
+    "f1": 0
+  },
+  {
+    "id": "571c91c8dd7acb1400e4c10e",
+    "prediction": "",
+    "status": "withheld",
+    "seconds": 1.938,
+    "em": 0,
+    "f1": 0
+  },
+  {
+    "id": "57265bdfdd62a815002e82a0",
+    "prediction": "",
+    "status": "withheld",
+    "seconds": 3.647,
+    "em": 0,
+    "f1": 0
+  },
+  {
+    "id": "57287fec4b864d1900164a3d",
+    "prediction": "",
+    "status": "withheld",
+    "seconds": 11.929,
+    "em": 0,
+    "f1": 0
+  },
+  {
+    "id": "57308f6b8ab72b1400f9c581",
+    "prediction": "",
+    "status": "withheld",
+    "seconds": 3.726,
+    "em": 0,
+    "f1": 0
+  },
+  {
+    "id": "56bebbbf3aeaaa14008c9317",
+    "prediction": "",
+    "status": "withheld",
+    "seconds": 3.5,
+    "em": 0,
+    "f1": 0
+  },
+  {
+    "id": "572f58d9a23a5019007fc57f",
+    "prediction": "upper lake",
+    "status": "accepted",
+    "seconds": 2.823,
+    "em": 1,
+    "f1": 1.0
+  },
+  {
+    "id": "57112686b654c5140001fbd7",
+    "prediction": "external combustion engines",
+    "status": "accepted",
+    "seconds": 1.643,
+    "em": 1,
+    "f1": 1.0
+  },
+  {
+    "id": "572975511d046914007794a8",
+    "prediction": "Cyclic photophosphorylation",
+    "status": "accepted",
+    "seconds": 1.989,
+    "em": 1,
+    "f1": 1.0
+  },
+  {
+    "id": "5728ebcb3acd2414000e01dd",
+    "prediction": "plea of no contest",
+    "status": "accepted",
+    "seconds": 2.938,
+    "em": 0,
+    "f1": 0.6666666666666666
+  },
+  {
+    "id": "571cb010dd7acb1400e4c12c",
+    "prediction": "carotenoids",
+    "status": "accepted",
+    "seconds": 2.339,
+    "em": 1,
+    "f1": 1.0
+  },
+  {
+    "id": "5729d51d3f37b31900478593",
+    "prediction": "inequality is a reflection of the productivity gap between highly-paid professions and lower-paid professions.",
+    "status": "accepted",
+    "seconds": 1.72,
+    "em": 0,
+    "f1": 0.8
+  },
+  {
+    "id": "572ffd9e04bcaa1900d76fcb",
+    "prediction": "",
+    "status": "withheld",
+    "seconds": 1.916,
+    "em": 0,
+    "f1": 0
+  },
+  {
+    "id": "572646655951b619008f6ec3",
+    "prediction": "",
+    "status": "withheld",
+    "seconds": 1.313,
+    "em": 0,
+    "f1": 0
+  },
+  {
+    "id": "56be53b8acb8001400a50314",
+    "prediction": "Roger Goodell",
+    "status": "accepted",
+    "seconds": 0.837,
+    "em": 1,
+    "f1": 1.0
+  },
+  {
+    "id": "56f8cc399e9bad19000a0515",
+    "prediction": "",
+    "status": "withheld",
+    "seconds": 2.184,
+    "em": 0,
+    "f1": 0
+  }
+]
