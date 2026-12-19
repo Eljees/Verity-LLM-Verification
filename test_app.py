@@ -1,5 +1,6 @@
 import json
 import unittest
+from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 import app
@@ -21,6 +22,40 @@ class Tests(unittest.TestCase):
     def test_exact(self):
         self.assertEqual(app.check(fact, [fact], False)["verdict"], "Supported")
         self.assertEqual(app.check(wrong, [fact], False)["verdict"], "Unknown")
+
+    @patch("app.load")
+    def test_long_passage_does_not_abort_other_claims(self, load):
+        import numpy as np
+
+        def encode(pair):
+            size = sum(len(text.split()) for text in pair) + 3
+            return SimpleNamespace(
+                ids=[0] * size, attention_mask=[1] * size, type_ids=[0] * size
+            )
+
+        session, tokenizer = MagicMock(), MagicMock()
+        load.return_value = session, tokenizer
+        tokenizer.encode.side_effect = encode
+        session.get_inputs.return_value = [SimpleNamespace(name="input_ids")]
+        session.run.return_value = [np.array([[0.0, 10.0, 0.0]])]
+
+        long_passage = "orchids grow in the greenhouse " * 110 + "during winter."
+        out = app.audit(
+            dict(
+                source=long_passage + " " + fact,
+                draft="Orchids grow during winter. Apollo 11 landed in 1969.",
+            )
+        )
+
+        first, second = out["rows"]
+        self.assertEqual(first["verdict"], "Unknown")
+        self.assertEqual(
+            first["evidence"],
+            [dict(text=long_passage, label="Unknown", score=None, exact=False)],
+        )
+        self.assertEqual(second["verdict"], "Supported")
+        self.assertEqual(out["answer"], second["claim"])
+        session.run.assert_called_once()
 
     @patch("app.urllib.request.urlopen")
     def test_generation_contract(self, call):
