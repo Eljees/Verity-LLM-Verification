@@ -98,7 +98,7 @@ def infer(p, c):
     session, tok = load()
     pair = tok.encode((p, c))
     if len(pair.ids) > 512:
-        raise ValueError("Shorten long sentences to fit 512 model tokens.")
+        return None  # This evidence pair cannot be scored by the model.
     data = dict(
         input_ids=pair.ids,
         attention_mask=pair.attention_mask,
@@ -122,8 +122,8 @@ def check(claim, passages, neural):
         label, confidence = "Unknown", None
         if same:
             label = "Supported"
-        elif neural:
-            contra, support, _ = infer(p, claim)
+        elif neural and (probs := infer(p, claim)) is not None:
+            contra, support, _ = probs
             confidence = max(contra, support)
             if support >= 0.90 and set(re.findall(r"\d+", claim)) <= set(
                 re.findall(r"\d+", p)
