@@ -115,6 +115,19 @@ def infer(p, c):
     return (probs / probs.sum()).tolist()
 
 
+def numbers(text):
+    # Keep decimals together and strip only grouped thousands separators.
+    # Normalize as text so long figures never lose precision to a float.
+    values = set()
+    pattern = r"(?:(?<!\w)-)?(?:\d{1,3}(?:,\d{3})+(?!\d)|\d+)(?:\.\d+)?"
+    for token in re.findall(pattern, text):
+        value = token.replace(",", "")
+        if "." in value:
+            value = value.rstrip("0").rstrip(".")
+        values.add(value)
+    return values
+
+
 def check(claim, passages, neural):
     evidence = []
     for p in passages:
@@ -125,9 +138,7 @@ def check(claim, passages, neural):
         elif neural and (probs := infer(p, claim)) is not None:
             contra, support, _ = probs
             confidence = max(contra, support)
-            if support >= 0.90 and set(re.findall(r"\d+", claim)) <= set(
-                re.findall(r"\d+", p)
-            ):
+            if support >= 0.90 and numbers(claim) <= numbers(p):
                 label = "Supported"
             elif contra >= 0.80 and (
                 len(passages) == 1
