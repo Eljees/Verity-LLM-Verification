@@ -119,9 +119,12 @@ def numbers(text):
     # Keep decimals together and strip only grouped thousands separators.
     # Normalize as text so long figures never lose precision to a float.
     values = set()
-    pattern = r"(?:(?<!\w)-)?(?:\d{1,3}(?:,\d{3})+(?!\d)|\d+)(?:\.\d+)?"
+    whole = r"(?:\d{1,3}(?:,\d{3})+(?!\d)|\d+)"
+    pattern = rf"(?:(?<!\w)-)?(?:{whole}(?:\.\d+)?|(?<!\w)\.\d+)"
     for token in re.findall(pattern, text):
         value = token.replace(",", "")
+        if value.startswith((".", "-.")):
+            value = value.replace(".", "0.", 1)
         if "." in value:
             value = value.rstrip("0").rstrip(".")
         values.add(value)

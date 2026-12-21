@@ -28,6 +28,10 @@ class Tests(unittest.TestCase):
         for claim, passage, expected in [
             ("1,000", "1000", "Supported"),
             ("3.5", "3.50", "Supported"),
+            (".50", "0.5", "Supported"),
+            ("-0.5", "-.50", "Supported"),
+            ("5.0", ".5", "Unknown"),
+            ("-.5", ".5", "Unknown"),
             ("1,234,567.00", "1234567", "Supported"),
             ("1,000", "1,001", "Unknown"),
             ("3.50", "3.51", "Unknown"),
